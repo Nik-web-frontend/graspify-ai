@@ -41,7 +41,8 @@ html {
   display: flex;
   align-items: center;
   gap: 10px;
-
+  text-decoration: none;
+  color: inherit;
   font-size: 20px;
   font-weight: 700;
 }
@@ -131,11 +132,9 @@ html {
   gap: 70px;
 
   background:
-    radial-gradient(
-      circle at 15% 20%,
+    radial-gradient(circle at 15% 20%,
       rgba(37, 99, 235, 0.08),
-      transparent 30%
-    ),
+      transparent 30%),
     #f8fafc;
 }
 

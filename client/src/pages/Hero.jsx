@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import "./Hero.css";
+import "./hero.css";
 
 function Hero() {
   return (
@@ -7,10 +7,11 @@ function Hero() {
 
       {/* Navbar */}
       <nav className="navbar">
-        <div className="logo">
+
+        <Link to="/" className="logo">
           <span className="logo-icon">G</span>
           <span>Graspify AI</span>
-        </div>
+        </Link>
 
         <div className="nav-links">
           <a href="#home">Home</a>

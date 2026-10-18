@@ -16,6 +16,9 @@ import {
   generateQuiz
 } from "../services/document";
 
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFileCirclePlus } from "@fortawesome/free-solid-svg-icons";
+
 import "./chat.css";
 
 function Chat() {
@@ -61,6 +64,8 @@ function Chat() {
 
   const [quizAnswers, setQuizAnswers] = useState({});
   const [submittedQuizzes, setSubmittedQuizzes] = useState({});
+
+  const [documentsCollapsed, setDocumentsCollapsed] = useState(false);
 
 
   // =========================
@@ -614,98 +619,33 @@ function Chat() {
 
         <main className="chat-main">
 
-
           {/* Document Area */}
 
           <div className="document-area">
+            <button
+              className="document-icon-button"
+              onClick={() => setDocumentsCollapsed((prev) => !prev)}
+              aria-label={documentsCollapsed ? "Show documents" : "Hide documents"}
+              aria-expanded={!documentsCollapsed}
+              title="Documents"
+            >
+              <FontAwesomeIcon  style={{ color: "#2563EB", }}  icon={faFileCirclePlus} />
+              <span className="document-icon-count">{documents.length}</span>
+            </button>
 
-            {documents.length > 0 ? (
-
-              <>
-
-                {/* Existing document cards */}
-
-                {documents.map((document) => (
-
-                  <div
-                    key={document._id}
-                    className="document-card"
-                  >
-
-                    <div className="document-info">
-
-                      <div className="document-icon">
-                        📄
-                      </div>
-
-                      <div>
-
-                        <h4>
-                          {document.originalFileName}
-                        </h4>
-
-                        <p>
-                          {document.processingStatus ===
-                            "completed"
-                            ? "Document ready"
-                            : document.processingStatus}
-                        </p>
-
-                      </div>
-
-                    </div>
-
-
-                    <button
-                      className="delete-document-button"
-                      onClick={() =>
-                        handleDeleteDocument(
-                          document._id
-                        )
-                      }
-                      disabled={deleting}
-                    >
-                      {deleting
-                        ? "Removing..."
-                        : "Remove"}
-                    </button>
-
-                  </div>
-
-                ))}
-
-
-                {/* Upload another PDF */}
-
-                <div className="upload-card">
-
-                  <div className="upload-icon">
-                    📄
-                  </div>
-
-                  <div className="upload-content">
-
-                    <h3>
-                      Add More Study Material
-                    </h3>
-
-                    <p>
-                      Upload another PDF to use
-                      multiple study materials.
-                    </p>
-
-                  </div>
+            {!documentsCollapsed && (
+              <div className="documents-popover">
+                <div className="documents-header">
+                  <span className="documents-title">
+                    Documents <span className="documents-count">{documents.length}</span>
+                  </span>
 
                   <button
-                    className="upload-button"
-                    onClick={() =>
-                      fileInputRef.current.click()
-                    }
+                    className="upload-button compact-upload-button"
+                    onClick={() => fileInputRef.current.click()}
                     disabled={uploading}
                   >
-                    {uploading
-                      ? "Uploading..."
-                      : "Upload PDF"}
+                    {uploading ? "Uploading..." : "+ Upload PDF"}
                   </button>
 
                   <input
@@ -715,59 +655,42 @@ function Chat() {
                     hidden
                     onChange={handleUpload}
                   />
-
                 </div>
 
-              </>
+                <div className="documents-list">
+                  {documents.map((document) => (
+                    <div
+                      key={document._id}
+                      className="document-card"
+                      title={document.originalFileName}
+                    >
+                      <div className="document-info">
+                  
+                        <div className="document-details">
+                          <h4>{document.originalFileName}</h4>
+                          <p>
+                            {document.processingStatus === "completed"
+                              ? "Document ready"
+                              : document.processingStatus}
+                          </p>
+                        </div>
+                      </div>
 
-            ) : (
-
-              /* No document */
-
-              <div className="upload-card">
-
-                <div className="upload-icon">
-                  📄
+                      <button
+                        className="delete-document-button"
+                        onClick={() => handleDeleteDocument(document._id)}
+                        disabled={deleting}
+                      >
+                        {deleting ? "Removing..." : "Remove"}
+                      </button>
+                    </div>
+                  ))}
                 </div>
-
-                <div className="upload-content">
-
-                  <h3>
-                    Upload Study Material
-                  </h3>
-
-                  <p>
-                    Upload a PDF to start asking
-                    questions about it.
-                  </p>
-
-                </div>
-
-                <button
-                  className="upload-button"
-                  onClick={() =>
-                    fileInputRef.current.click()
-                  }
-                  disabled={uploading}
-                >
-                  {uploading
-                    ? "Uploading..."
-                    : "Upload PDF"}
-                </button>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept=".pdf"
-                  hidden
-                  onChange={handleUpload}
-                />
-
               </div>
-
             )}
-
           </div>
+
+
 
 
           {/* Messages */}

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -48,10 +49,10 @@ function Navbar() {
   return (
     <nav className="dashboard-navbar">
 
-      <div className="dashboard-logo">
+      <Link to="/" className="dashboard-logo">
         <span className="dashboard-logo-icon">G</span>
         <span>Graspify AI</span>
-      </div>
+      </Link>
 
       <div className="dashboard-nav-right">
 

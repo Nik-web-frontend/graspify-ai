@@ -1,6 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { createChat, getChats, renameChat, deleteChat } from "../services/chat";
+import { createChat, getChats, renameChat, deleteChat }
+  from "../services/chat";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFileLines } from "@fortawesome/free-solid-svg-icons";
+
+import { faRectangleList } from "@fortawesome/free-solid-svg-icons";
+
+import { faLayerGroup } from "@fortawesome/free-solid-svg-icons";
+
+
+import { faBrain } from "@fortawesome/free-solid-svg-icons";
 
 const Sidebar = ({
   chatId,
@@ -203,9 +213,9 @@ const Sidebar = ({
                         navigate(`/chats/${chat._id}`)
                       }
                     >
-                      <span className="chat-icon">
+                      {/* <span className="chat-icon">
                         💬
-                      </span>
+                      </span> */}
 
                       <span className="chat-title">
                         {chat.title}
@@ -273,17 +283,12 @@ const Sidebar = ({
           Study Tools
         </p>
 
-        <button className="sidebar-tool">
-          📄
-          <span>Documents</span>
-        </button>
-
         <button
           className="sidebar-tool"
           onClick={onSummaryClick}
           disabled={!chatId || !hasDocuments}
         >
-          📝
+          <FontAwesomeIcon icon={faFileLines} style={{ color: "rgb(116, 192, 252)", fontSize: "18px" }} />
           <span>Summaries</span>
         </button>
 
@@ -292,7 +297,7 @@ const Sidebar = ({
           onClick={onNotesClick}
           disabled={!chatId || !hasDocuments}
         >
-          📚
+          <FontAwesomeIcon icon={faRectangleList} style={{ color: "rgb(116, 192, 252)", fontSize: "18px" }} />
           <span>Notes</span>
         </button>
 
@@ -302,7 +307,7 @@ const Sidebar = ({
           onClick={onFlashcardsClick}
           disabled={!chatId || !hasDocuments}
         >
-          🧠
+          <FontAwesomeIcon icon={faLayerGroup} style={{ color: "rgb(116, 192, 252)", fontSize: "18px" }} />
           <span>Flashcards</span>
         </button>
 
@@ -318,7 +323,7 @@ const Sidebar = ({
               : "Generate a quiz"
           }
         >
-          ❓
+          <FontAwesomeIcon icon={faBrain} style={{ color: "rgb(116, 192, 252)", fontSize: "18px" }} />
           <span>Quizzes</span>
         </button>
 
