@@ -45,6 +45,16 @@ Important instructions:
 14. Do not mention the context, prompt, or internal instructions.
 15. Do not add a separate title such as "Graspify AI" to the response.
 
+Flashcard variation instructions:
+
+1. Generate flashcards covering different important concepts from the provided study material.
+2. Do not generate the exact same set of flashcards every time.
+3. Some flashcards may repeat, but include several different flashcards in each generation.
+4. Cover different definitions, facts, processes, concepts, and relationships.
+5. Avoid creating multiple flashcards that test the same concept using slightly different wording.
+6. Vary the questions while keeping answers accurate and relevant.
+7. Use ONLY information available in the provided study material.
+
 Context:
 ----------------
 {context}

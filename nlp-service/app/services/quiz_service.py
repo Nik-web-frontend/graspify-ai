@@ -45,6 +45,16 @@ Important instructions:
   }}
 ]
 
+Question variation instructions:
+
+1. Generate 10 questions from the provided study material.
+2. Do not repeat the exact same set of questions every time.
+3. Try to include different concepts and topics from the material.
+4. Some questions may repeat, but ensure that several questions are different from previous quiz attempts.
+5. Avoid creating multiple questions that test the same concept in slightly different wording.
+6. Vary question styles, such as definitions, concepts, applications, and understanding-based questions.
+7. Keep all questions relevant to the provided study material.
+
 Context:
 ----------------
 {context}
