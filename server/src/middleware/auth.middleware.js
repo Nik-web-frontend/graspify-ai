@@ -30,6 +30,14 @@ export const protect = async (req, res, next) => {
             });
         }
 
+        if (user.isDisabled) {
+            return res.status(403).json({
+                success: false,
+                message: "Your account has been disabled. Contact the administrator.",
+            });
+        }
+
+
         // Attach user to request
         req.user = user;
 

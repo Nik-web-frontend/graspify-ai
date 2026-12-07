@@ -7,6 +7,10 @@ import Dashboard from "./pages/Dashboard";
 import Chat from "./pages/Chat";
 import Hero from "./pages/Hero";
 
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminUsers from "./pages/AdminUsers";
+import AdminDocuments from "./pages/AdminDocuments";
+
 function App() {
   return (
     <BrowserRouter>
@@ -19,13 +23,40 @@ function App() {
         <Route path="/register" element={<Register />} />
 
         <Route path="/dashboard"
-          element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          element={<ProtectedRoute allowedRoles={["user"]}><Dashboard /></ProtectedRoute>} />
 
         <Route path="/chats/:chatId"
-          element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+          element={<ProtectedRoute  allowedRoles={["user"]}><Chat /></ProtectedRoute>} />
+
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminUsers />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/documents"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <AdminDocuments />
+            </ProtectedRoute>
+          }
+        />
 
 
-          
+
       </Routes>
     </BrowserRouter>
   );

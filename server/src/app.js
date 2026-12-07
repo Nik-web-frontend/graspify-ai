@@ -4,7 +4,7 @@ import axios from "axios";
 import authRoutes from "./routes/auth.routes.js";
 import documentRoutes from './routes/document.routes.js'
 import chatRoutes from "./routes/chat.routes.js";
-
+import adminRoutes from "./routes/admin.routes.js";
 const app = express();
 
 // Middleware
@@ -41,5 +41,6 @@ app.get("/api/test-python", async (req, res) => {
 app.use("/api/documents", documentRoutes);
 
 app.use("/api/chats", chatRoutes);
+app.use("/api/admin", adminRoutes);
 
 export default app;

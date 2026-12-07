@@ -45,7 +45,12 @@ const documentSchema = new mongoose.Schema(
         extractedText: {
             type: String,
             default: "",
-        }
+        },
+
+        isDisabled: {
+            type: Boolean,
+            default: false,
+        },
     },
     {
         timestamps: true,
