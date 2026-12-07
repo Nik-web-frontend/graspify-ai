@@ -30,6 +30,9 @@ const Sidebar = ({
   const [renameTitle, setRenameTitle] = useState("");
 
   const [deleteChatData, setDeleteChatData] = useState(null);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+  const [deletingChat, setDeletingChat] = useState(false);
 
   const handleCreateChat = async () => {
     try {
@@ -100,18 +103,36 @@ const Sidebar = ({
     }
   };
 
-  const handleDelete = async (chat) => {
+
+  const handleDelete = (chat) => {
     setDeleteChatData(chat);
+    setDeletePassword("");
+    setDeleteError("");
     setMenuChatId(null);
   };
 
+  const closeDeleteModal = () => {
+    if (deletingChat) return;
+
+    setDeleteChatData(null);
+    setDeletePassword("");
+    setDeleteError("");
+  };
+
   const confirmDeleteChat = async () => {
-    if (!deleteChatData) {
+    if (!deleteChatData) return;
+
+    if (!deletePassword.trim()) {
+      setDeleteError("Please enter your password.");
       return;
     }
 
     try {
-      await deleteChat(deleteChatData._id);
+      setDeletingChat(true);
+      setDeleteError("");
+
+      // The service and backend will be updated next
+      await deleteChat(deleteChatData._id, deletePassword);
 
       setChats((prevChats) =>
         prevChats.filter(
@@ -120,24 +141,21 @@ const Sidebar = ({
       );
 
       if (deleteChatData._id === chatId) {
-        navigate("/dashboard", {
-          replace: true,
-        });
+        navigate("/dashboard", { replace: true });
       }
 
       setDeleteChatData(null);
-
+      setDeletePassword("");
     } catch (error) {
-      console.error(
-        error.response?.data || error.message
-      );
-
-      alert(
+      setDeleteError(
         error.response?.data?.message ||
-        "Failed to delete chat."
+        "Failed to delete chat. Please try again."
       );
+    } finally {
+      setDeletingChat(false);
     }
   };
+
 
   return (
     <aside className="dashboard-sidebar">
@@ -332,19 +350,19 @@ const Sidebar = ({
 
 
       {/* Bottom */}
-      <div className="sidebar-bottom">
+      {/* <div className="sidebar-bottom">
 
         <button className="sidebar-tool">
           ⚙️
           <span>Settings</span>
         </button>
 
-      </div>
+      </div> */}
 
       {deleteChatData && (
         <div
           className="delete-modal-overlay"
-          onClick={() => setDeleteChatData(null)}
+          onClick={closeDeleteModal}
         >
           <div
             className="delete-modal"
@@ -372,12 +390,40 @@ const Sidebar = ({
                 This will delete the chat, messages,
                 and uploaded study material.
               </span>
+
+
+              <div className="delete-password-field">
+                <label htmlFor="delete-chat-password">
+                  Confirm your account password
+                </label>
+
+                <input
+                  id="delete-chat-password"
+                  type="password"
+                  value={deletePassword}
+                  onChange={(e) => {
+                    setDeletePassword(e.target.value);
+                    setDeleteError("");
+                  }}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  disabled={deletingChat}
+                  autoFocus
+                />
+
+                {deleteError && (
+                  <p className="delete-password-error" role="alert">
+                    {deleteError}
+                  </p>
+                )}
+              </div>
+
             </div>
 
             <div className="delete-modal-actions">
               <button
                 className="cancel-delete-button"
-                onClick={() => setDeleteChatData(null)}
+                onClick={closeDeleteModal}
               >
                 Cancel
               </button>
@@ -385,8 +431,9 @@ const Sidebar = ({
               <button
                 className="confirm-delete-button"
                 onClick={confirmDeleteChat}
+                disabled={deletingChat}
               >
-                Delete
+                {deletingChat ? "Verifying..." : "Delete"}
               </button>
             </div>
           </div>

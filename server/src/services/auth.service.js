@@ -39,15 +39,19 @@ export const loginUser = async ({ email, password }) => {
         throw new Error("Invalid email or password.");
     }
 
+    if (user.isDisabled) {
+        throw new Error(
+            "Your account has been disabled. Contact the administrator."
+        );
+    }
 
     const isPasswordCorrect = await user.comparePassword(password);
 
     if (!isPasswordCorrect) {
         throw new Error("Invalid email or password.");
     }
-    const token = generateToken(user)
 
-
+    const token = generateToken(user);
 
     return {
         success: true,
@@ -60,5 +64,4 @@ export const loginUser = async ({ email, password }) => {
             role: user.role,
         },
     };
-
-}
+};

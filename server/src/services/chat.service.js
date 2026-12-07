@@ -3,6 +3,7 @@ import { askQuestion, deleteDocumentFromPython, generateSummary, generateNotes, 
 import Message from "../models/message.model.js";
 import Document from "../models/document.model.js";
 import fs from "fs/promises";
+import User from "../models/user.model.js";
 
 export const createChat = async ({ user }) => {
   const chat = await Chat.create({
@@ -95,30 +96,50 @@ export const renameChat = async ({ chatId, userId, title }) => {
   return chat;
 };
 
-export const deleteChat = async ({ chatId, userId }) => {
+export const deleteChat = async ({ chatId, userId, password }) => {
+  // Find the chat and confirm that it belongs to this user
   const chat = await Chat.findOne({
     _id: chatId,
     user: userId,
   }).populate("documents");
 
   if (!chat) {
-    throw new Error("Chat not found.");
+    const error = new Error("Chat not found.");
+    error.statusCode = 404;
+    throw error;
   }
 
-  // Delete messages
+  // Find the authenticated user's account
+  const user = await User.findById(userId);
+
+  if (!user) {
+    const error = new Error("User account not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  // Verify the entered password against the stored password hash
+  const isPasswordValid = await user.comparePassword(password);
+
+  if (!isPasswordValid) {
+    const error = new Error("Incorrect password. Please try again.");
+    error.statusCode = 401;
+    throw error;
+  }
+
+  // Password verified: delete messages
   await Message.deleteMany({
     chat: chatId,
   });
 
   // Delete documents and their related data
   for (const document of chat.documents) {
-
     // Delete embeddings from Chroma
     await deleteDocumentFromPython(
       document._id.toString()
     );
 
-    // Delete physical PDF
+    // Delete the physical PDF
     try {
       await fs.unlink(document.filePath);
     } catch (error) {
@@ -128,13 +149,11 @@ export const deleteChat = async ({ chatId, userId }) => {
       );
     }
 
-    // Delete document from MongoDB
-    await Document.findByIdAndDelete(
-      document._id
-    );
+    // Delete the document from MongoDB
+    await Document.findByIdAndDelete(document._id);
   }
 
-  // Delete chat
+  // Delete the chat
   await Chat.findByIdAndDelete(chatId);
 
   return chat;

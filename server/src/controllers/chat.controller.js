@@ -146,10 +146,19 @@ export const renameChat = async (req, res) => {
 export const deleteChat = async (req, res) => {
     try {
         const { chatId } = req.params;
+        const { password } = req.body;
+
+        if (!password) {
+            return res.status(400).json({
+                success: false,
+                message: "Password is required to delete a chat.",
+            });
+        }
 
         await deleteChatService({
             chatId,
             userId: req.user._id,
+            password,
         });
 
         res.status(200).json({
@@ -158,12 +167,14 @@ export const deleteChat = async (req, res) => {
         });
 
     } catch (error) {
-        res.status(404).json({
+        const statusCode = error.statusCode || 500;
+
+        res.status(statusCode).json({
             success: false,
-            message: error.message,
+            message: error.message || "Failed to delete chat.",
         });
     }
-};
+};;
 
 export const createSummaryController = async (req, res) => {
     try {
@@ -236,24 +247,24 @@ export const createFlashcardsController = async (req, res) => {
 
 
 export const createQuizController = async (req, res) => {
-  try {
-    const { chatId } = req.params;
-    const { documentIds } = req.body;
+    try {
+        const { chatId } = req.params;
+        const { documentIds } = req.body;
 
-    const quiz = await createQuiz({
-      chatId,
-      documentIds,
-      user: req.user,
-    });
+        const quiz = await createQuiz({
+            chatId,
+            documentIds,
+            user: req.user,
+        });
 
-    res.status(200).json({
-      success: true,
-      quiz,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      message: error.message,
-    });
-  }
+        res.status(200).json({
+            success: true,
+            quiz,
+        });
+    } catch (error) {
+        res.status(400).json({
+            success: false,
+            message: error.message,
+        });
+    }
 };

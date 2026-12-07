@@ -26,13 +26,19 @@ function Login() {
 
       if (response.success) {
         localStorage.setItem("token", response.token);
+        localStorage.setItem("user", JSON.stringify(response.user));
 
         console.log("Logged In Successful:", response);
 
         setEmail("");
         setPassword("");
 
-        navigate("/dashboard", { replace: true });
+        // Redirect according to the logged-in user's role
+        if (response.user?.role === "admin") {
+          navigate("/admin", { replace: true });
+        } else {
+          navigate("/dashboard", { replace: true });
+        }
       }
 
     } catch (error) {

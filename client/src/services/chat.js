@@ -33,11 +33,11 @@ export const getMessages = async (chatId) => {
 };
 
 export const askQuestion = async (chatId, question) => {
-    const response = await API.post(`/chats/${chatId}/ask`, {
-        question,
-    });
+  const response = await API.post(`/chats/${chatId}/ask`, {
+    question,
+  });
 
-    return response.data;
+  return response.data;
 };
 
 export const getChat = async (chatId) => {
@@ -53,9 +53,10 @@ export const renameChat = async (chatId, title) => {
 
   return response.data;
 };
-
-export const deleteChat = async (chatId) => {
-  const response = await API.delete(`/chats/${chatId}`);
+export const deleteChat = async (chatId, password) => {
+  const response = await API.delete(`/chats/${chatId}`, {
+    data: { password },
+  });
 
   return response.data;
 };

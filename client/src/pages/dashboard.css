@@ -427,6 +427,38 @@ body {
   }
 }
 
+.delete-password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.delete-password-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.delete-password-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.delete-password-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.confirm-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .chat-menu-button {
   position: absolute;
   right: 6px;
